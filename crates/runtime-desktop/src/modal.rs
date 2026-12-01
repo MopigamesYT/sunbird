@@ -2167,12 +2167,8 @@ fn install_settings_layer(image: &Image<'static>, ix: &LazyIndex<'_>) {
    }
 }
 
-fn install_transitions(image: &Image<'static>, ix: &crate::located::LazyIndex<'_>) {
-   let anim = if crate::X86_CODE {
-      crate::located::ANIMATION_FRAME.get(ix)
-   } else {
-      phoenix_sigs::macos::animation_frame(image)
-   };
+fn install_transitions(image: &Image<'static>, ix: &LazyIndex<'_>) {
+   let anim = crate::located::ANIMATION_FRAME.get(ix);
    match anim {
       Ok(addr) => {
          // SAFETY: resolved GPUI `animation_frame(window, app)` with C/Rust ABI.
